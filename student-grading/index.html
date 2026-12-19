@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10172c">
+    <title>CGPA Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">Ethiopian 4.0 scale</p>
+                <h1>CGPA Calculator</h1>
+                <p class="page-description">Add courses, marks, and ECTS credits to calculate your academic performance.</p>
+            </div>
+            <div class="header-actions">
+                <button id="calculate-button" class="primary-button" type="button">Calculate GPA</button>
+                <button id="reset-button" class="icon-button" type="button" aria-label="Reset courses" title="Reset courses">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"></path>
+                        <path d="M3 3v5h5"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <div class="dashboard">
+            <div class="main-column">
+                <section class="panel courses-panel" aria-labelledby="courses-title">
+                    <div class="panel-heading">
+                        <div>
+                            <h2 id="courses-title">Enter your courses</h2>
+                            <p>Add each course, then enter its mark out of 100 and ECTS credits.</p>
+                        </div>
+                        <button id="add-course-button" class="secondary-button" type="button">
+                            <span aria-hidden="true">+</span> Add a course
+                        </button>
+                    </div>
+                    <p id="form-error" class="form-error" role="alert" aria-live="polite"></p>
+                    <div class="course-table-wrap">
+                        <div class="course-table course-table-head" aria-hidden="true">
+                            <span>Course</span>
+                            <span>Mark</span>
+                            <span>Grade</span>
+                            <span>ECTS</span>
+                            <span></span>
+                        </div>
+                        <div id="course-list" class="course-list" aria-label="Course entries"></div>
+                    </div>
+                </section>
+
+                <section class="panel scale-panel" aria-labelledby="scale-title">
+                    <h2 id="scale-title">Grade scale</h2>
+                    <div class="grade-scale">
+                        <div><strong>A+</strong><span>4.00</span></div>
+                        <div><strong>A</strong><span>4.00</span></div>
+                        <div><strong>A-</strong><span>3.75</span></div>
+                        <div><strong>B+</strong><span>3.50</span></div>
+                        <div><strong>B</strong><span>3.00</span></div>
+                        <div><strong>B-</strong><span>2.75</span></div>
+                        <div><strong>C+</strong><span>2.50</span></div>
+                        <div><strong>C</strong><span>2.00</span></div>
+                        <div><strong>C-</strong><span>1.75</span></div>
+                        <div><strong>D</strong><span>1.00</span></div>
+                        <div><strong>F</strong><span>0.00</span></div>
+                    </div>
+                </section>
+            </div>
+
+            <aside class="side-column">
+                <section class="gpa-card" aria-labelledby="gpa-title" aria-live="polite">
+                    <h2 id="gpa-title">Your CGPA</h2>
+                    <div id="gpa-ring" class="gpa-ring">
+                        <div>
+                            <strong id="cgpa-value">0.00</strong>
+                            <span>/ 4.00</span>
+                        </div>
+                    </div>
+                    <p id="gpa-rating" class="gpa-rating">Add courses to get started</p>
+                    <p id="gpa-honors" class="gpa-honors">Your academic standing will appear here.</p>
+                    <p id="gpa-summary" class="gpa-summary">GPA —</p>
+                    <div class="stat-grid">
+                        <div class="stat-card">
+                            <span>Total ECTS</span>
+                            <strong id="total-ects">0</strong>
+                        </div>
+                        <div class="stat-card">
+                            <span>Grade points</span>
+                            <strong id="total-points">0.00</strong>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="panel about-panel">
+                    <h2>About CGPA</h2>
+                    <p>CGPA is the credit-weighted average of your course grade points. Enter every course and credit accurately for the best result.</p>
+                </section>
+            </aside>
+        </div>
+
+        <footer class="page-footer">
+            <p>GPA and CGPA use the Ethiopian 4.0 grade scale shown above.</p>
+            <p>Built by <a href="https://richmanbeka.github.io/Portfolio/" target="_blank" rel="noopener noreferrer">richmanbeka</a></p>
+        </footer>
+    </main>
+    <script src="main.js"></script>
+</body>
+</html>
